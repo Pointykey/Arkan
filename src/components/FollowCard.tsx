@@ -30,7 +30,7 @@ export default function FollowCard() {
       <BlurView className="flex-1 p-5">
         <View className="items-center">
           <Text className="font-DMSansSemiBold text-2xl text-zinc-950">
-            Jama Masjid
+            Gharib Masjid
           </Text>
           <TouchableOpacity className="flex-row justify-center items-center">
             <Text className="font-DMSans text-zinc-800">Jama'ah Time</Text>

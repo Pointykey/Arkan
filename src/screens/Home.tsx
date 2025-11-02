@@ -28,5 +28,8 @@ export default function Home() {
         <SalahInfoCard />
       </ScrollView>
     </SafeAreaView>
+
+    //make apis, utils to  ... if exceeds certain word limit, google maps api
+    //more info cards instead of Open Maps, info card to show Jama'ah times
   );
 }

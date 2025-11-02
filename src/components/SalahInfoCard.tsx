@@ -23,7 +23,7 @@ export default function SalahInfoCard() {
         </View>
       </View>
 
-      <View className="p-2 bg-gray-500/20 rounded-2xl">
+      <View className="p-2 bg-gray-400/20 rounded-2xl">
         <Text className="font-DMSansSemibold text-lh text-zinc-950">
           1:15 PM
         </Text>
