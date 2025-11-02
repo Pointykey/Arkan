@@ -5,15 +5,20 @@ import json
 
 load_dotenv()
 
-def main():
-    query = "mosques in Chandwara, Muzaffarpur, Bihar"
-    api_key = os.getenv("PLACES_API_KEY")
+def main(context):
+    try:
+        data = json.loads(context.req.body_raw or "{}")
+        query = data.get("query", "mosques in Chandwara, Muzaffarpur, Bihar")
+        api_key = os.getenv("PLACES_API_KEY")
 
-    url = f"https://maps.googleapis.com/maps/api/place/textsearch/json?query={query}&type=mosque&key={api_key}"
-    response = requests.get(url)
-    data = response.json()
+        if not api_key:
+            return context.res.text("Missing PLACES_API_KEY", 500)
 
-    print(json.dumps(data, indent=2))
+        url = f"https://maps.googleapis.com/maps/api/place/textsearch/json?query={query}&type=mosque&key={api_key}"
+        response = requests.get(url)
+        result = response.json()
 
-if __name__ == "__main__":
-    main()
+        return context.res.json(result)
+    except Exception as e:
+        return context.res.json({"error": str(e)}, 500)
+
