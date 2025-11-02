@@ -2,7 +2,8 @@
 
 # dependencies
 node_modules/
-
+src/server/venv2/
+src/server/.env
 # Expo
 .expo/
 dist/
