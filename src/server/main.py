@@ -18,7 +18,7 @@ def main(context):
         #url = f"https://maps.googleapis.com/maps/api/place/textsearch/json?query={query}&type=mosque&key={api_key}"
         url = f"https://maps.googleapis.com/maps/api/place/autocomplete/json?input={query}&types=establishment&key={api_key}&components=country:in"
         response = requests.get(url)
-        result = response.predictions.json()
+        result = response.json()
 
         return context.res.json(result)
     except Exception as e:
