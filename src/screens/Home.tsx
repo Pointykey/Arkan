@@ -12,6 +12,7 @@ export default function Home() {
     null
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [mosques, setMosques] = useState<string | null>(null);
 
   const getLocation = async () => {
     try {
@@ -28,25 +29,20 @@ export default function Home() {
       });
 
       setLocation(loc);
+
+      const mosques = await NearbyMosqueAPI(
+        location?.coords.latitude,
+        location?.coords.longitude
+      );
+      console.log(mosques);
     } catch (error) {
       console.error(error);
       setErrorMsg("Error getting location");
     }
   };
 
-  const nearbyMosqueData = async () => {
-    if (location) {
-      const mosques = await NearbyMosqueAPI(
-        location.coords.latitude,
-        location.coords.longitude
-      );
-      console.log(mosques);
-    }
-  };
-
   useEffect(() => {
     getLocation();
-    nearbyMosqueData();
   }, []);
   return (
     <SafeAreaView className="bg-gray-100 flex-1">

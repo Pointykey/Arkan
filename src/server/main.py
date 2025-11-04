@@ -45,14 +45,16 @@ def suggestion_api(context):
     
 
 def main(context):
-    req = context['req']
-    method = req['method']
-    path = req['path']
+    req = context.req
+    method = req.method
+    path = req.path
 
     if method == "POST" and path == "/suggestions":
         return suggestion_api(context)
     
     if method == "POST" and path == "/nearby_mosques":
         return nearby_mosques(context)
+    
+    return context.res.json({"error": "Route not found"}, 404)
     
 
