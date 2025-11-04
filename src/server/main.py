@@ -52,7 +52,7 @@ def main(context):
     if method == "POST" and path == "/suggestions":
         return suggestion_api(context)
     
-    if method == "POST" and path == "/nearby-mosques":
+    if method == "POST" and path == "/nearby_mosques":
         return nearby_mosques(context)
     
 

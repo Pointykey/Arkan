@@ -5,6 +5,7 @@ import { View, Text, Image, ScrollView, Button, Alert } from "react-native";
 import SearchBar from "../components/SearchBar";
 import FollowCard from "../components/FollowCard";
 import SalahInfoCard from "../components/SalahInfoCard";
+import { NearbyMosqueAPI } from "../utils/NearbyMosqueAPI";
 
 export default function Home() {
   const [location, setLocation] = useState<Location.LocationObject | null>(
@@ -32,8 +33,20 @@ export default function Home() {
       setErrorMsg("Error getting location");
     }
   };
+
+  const nearbyMosqueData = async () => {
+    if (location) {
+      const mosques = await NearbyMosqueAPI(
+        location.coords.latitude,
+        location.coords.longitude
+      );
+      console.log(mosques);
+    }
+  };
+
   useEffect(() => {
     getLocation();
+    nearbyMosqueData();
   }, []);
   return (
     <SafeAreaView className="bg-gray-100 flex-1">
@@ -53,12 +66,14 @@ export default function Home() {
         </Text>
         <FollowCard />
         <Text className="mt-5 text-2xl text-zinc-800 font-DMSansMedium mx-5">
-          Nearest Jama'ah of Juma'ah{" "}
-          {location
-            ? `${location.coords.latitude}, ${location.coords.longitude}`
-            : null}
+          Nearest Jama'ah of Juma'ah
         </Text>
-        <SalahInfoCard />
+        {location?.coords && (
+          <SalahInfoCard
+            lat={location.coords.latitude}
+            lng={location.coords.longitude}
+          />
+        )}
       </ScrollView>
     </SafeAreaView>
 
