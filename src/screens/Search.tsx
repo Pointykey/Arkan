@@ -9,17 +9,25 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import {
   ArrowLongLeftIcon,
   MagnifyingGlassIcon,
+  MapPinIcon,
+  ArrowUpLeftIcon,
 } from "react-native-heroicons/solid";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { SuggestionAPI } from "../utils/SuggestionAPI";
+import MosqueSearchCard from "../components/MosqueSearchCard";
 
 export default function Search({ navigation }: any) {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const [isSelecting, setIsSelecting] = useState(false);
+  const [showResults, setShowResults] = useState(false);
+  const inputRef = useRef<TextInput>(null);
 
   const fetchSuggestions = async (inputText: string, selecting: boolean) => {
-    if (selecting) return;
+    if (selecting) {
+      setShowResults(true);
+      return;
+    }
     const results = await SuggestionAPI(inputText);
     setSuggestions(results);
   };
@@ -27,11 +35,19 @@ export default function Search({ navigation }: any) {
   useEffect(() => {
     const timeoutId = setTimeout(
       () => fetchSuggestions(query, isSelecting),
-      400
+      200
     );
     setIsSelecting(false);
+    setShowResults(false);
     return () => clearTimeout(timeoutId);
   }, [query]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      inputRef.current?.focus();
+    }, 300);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <SafeAreaView className="flex-1 bg-gray-100">
@@ -50,6 +66,7 @@ export default function Search({ navigation }: any) {
           <MagnifyingGlassIcon color="gray" />
 
           <TextInput
+            ref={inputRef}
             placeholder="Enter address..."
             value={query}
             onChangeText={setQuery}
@@ -58,29 +75,41 @@ export default function Search({ navigation }: any) {
         </TouchableOpacity>
       </View>
 
-      {suggestions.length > 0 && (
-        <ScrollView className="mt-5 bg-white">
-          <Text className="mx-5 mt-5 font-DMSansMedium text-zinc-850 text-2xl">
-            Suggestions
-          </Text>
-          {(suggestions as any[]).map((item) => (
-            <TouchableOpacity
-              key={item.place_id}
-              onPress={() => {
-                setIsSelecting(true);
-                setQuery(item.description);
-                setSuggestions([]);
-                // You can trigger fetching nearby places here using item.place_id
-              }}
-              className=" bg-white mt-5 p-5 flex-1 mx-5 rounded-xl border border-gray-100"
-            >
-              <Text className="font-DMSans text-gray-600">
-                {item.description}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
-      )}
+      <View className="bg-white flex-1 mt-5">
+        {suggestions.length > 0 && (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <Text className="mx-5 mt-5 font-DMSansMedium text-zinc-850 text-2xl">
+              Suggestions
+            </Text>
+            {(suggestions as any[]).map((item) => (
+              <TouchableOpacity
+                key={item.place_id}
+                onPress={() => {
+                  setIsSelecting(true);
+                  setQuery(item.description);
+                  setSuggestions([]);
+                }}
+                className=" bg-white mt-5 p-5 flex-1 flex-row justify-between items-center mx-5 rounded-xl border border-gray-100"
+              >
+                <MapPinIcon color="gray" size={24} />
+                <Text className="font-DMSans text-gray-600 break-words w-64">
+                  {item.description}
+                </Text>
+                <ArrowUpLeftIcon color="gray" size={16} />
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        )}
+
+        {showResults && (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <Text className="mx-5 mt-5 font-DMSansMedium text-zinc-850 text-2xl">
+              Search Results
+            </Text>
+            <MosqueSearchCard />
+          </ScrollView>
+        )}
+      </View>
     </SafeAreaView>
   );
 }

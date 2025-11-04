@@ -1,11 +1,12 @@
 import { Image, View, Text, TouchableOpacity } from "react-native";
 import { BlurView } from "expo-blur";
 import { HeartIcon, ChevronRightIcon } from "react-native-heroicons/solid";
+import { Trunculate } from "../utils/Trunculate";
 export default function FollowCard() {
   return (
     <View
       className="bg-blue-600/30 mt-5 mx-5 rounded-3xl"
-      style={{ height: 300, width: 200 }}
+      style={{ height: 300, width: 230 }}
     >
       <View className="flex-row justify-end">
         <TouchableOpacity className="p-2 rounded-full mr-5 mt-5 bg-white/50">
@@ -28,12 +29,12 @@ export default function FollowCard() {
       </View>
 
       <BlurView className="flex-1 p-5">
-        <View className="items-center">
+        <View className="flex-1 items-center justify-center">
           <Text className="font-DMSansSemiBold text-2xl text-zinc-950">
-            Gharib Masjid
+            {Trunculate("Mokarri Masjid")}
           </Text>
           <TouchableOpacity className="flex-row justify-center items-center">
-            <Text className="font-DMSans text-zinc-800">Jama'ah Time</Text>
+            <Text className="font-DMSans text-zinc-800">More details</Text>
             <ChevronRightIcon size={12} color="#27272a" />
           </TouchableOpacity>
         </View>

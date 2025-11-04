@@ -1,10 +1,40 @@
+import { useEffect, useState } from "react";
+import * as Location from "expo-location";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { View, Text, Image, ScrollView } from "react-native";
+import { View, Text, Image, ScrollView, Button, Alert } from "react-native";
 import SearchBar from "../components/SearchBar";
 import FollowCard from "../components/FollowCard";
 import SalahInfoCard from "../components/SalahInfoCard";
 
 export default function Home() {
+  const [location, setLocation] = useState<Location.LocationObject | null>(
+    null
+  );
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const getLocation = async () => {
+    try {
+      // Request foreground permissions
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        setErrorMsg("Permission to access location was denied");
+        return;
+      }
+
+      // Get current location
+      const loc = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.High,
+      });
+
+      setLocation(loc);
+    } catch (error) {
+      console.error(error);
+      setErrorMsg("Error getting location");
+    }
+  };
+  useEffect(() => {
+    getLocation();
+  }, []);
   return (
     <SafeAreaView className="bg-gray-100 flex-1">
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -23,7 +53,10 @@ export default function Home() {
         </Text>
         <FollowCard />
         <Text className="mt-5 text-2xl text-zinc-800 font-DMSansMedium mx-5">
-          Nearest Jama'ah of Juma'ah
+          Nearest Jama'ah of Juma'ah{" "}
+          {location
+            ? `${location.coords.latitude}, ${location.coords.longitude}`
+            : null}
         </Text>
         <SalahInfoCard />
       </ScrollView>
