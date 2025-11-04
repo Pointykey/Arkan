@@ -38,7 +38,6 @@ export default function Home() {
       );
       console.log(mosqueData);
       setMosques(mosqueData);
-      
     } catch (error) {
       console.error(error);
       setErrorMsg("Error getting location");

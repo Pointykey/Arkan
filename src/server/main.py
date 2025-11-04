@@ -20,7 +20,7 @@ def nearby_mosques(context):
             return context.res.text("Missing PLACES_API_KEY", 500)
 
 
-        url = f"https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={lat},{lng}&radius=${radius}&type={place_type}&key={api_key}"
+        url = f"https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={lat},{lng}&radius={radius}&type={place_type}&key={api_key}"
         response = requests.get(url)
         result = response.json()
 
