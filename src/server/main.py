@@ -45,9 +45,14 @@ def suggestion_api(context):
     
 
 def main(context):
-    req = context.req
-    method = req.method
-    path = req.path
+    # req = context.req
+    # method = req.method
+    # path = req.path
+
+    data = json.loads(context.req.body_raw or "{}")
+    method = data.get("method", "")
+    path = data.get("path", "")
+
 
     if method == "POST" and path == "/suggestions":
         return suggestion_api(context)

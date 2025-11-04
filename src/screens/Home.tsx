@@ -30,11 +30,13 @@ export default function Home() {
 
       setLocation(loc);
 
-      const mosques = await NearbyMosqueAPI(
-        location?.coords.latitude,
-        location?.coords.longitude
+      if (!location) return;
+
+      const mosqueData = await NearbyMosqueAPI(
+        location.coords.latitude,
+        location.coords.longitude
       );
-      console.log(mosques);
+      console.log(mosqueData);
     } catch (error) {
       console.error(error);
       setErrorMsg("Error getting location");
