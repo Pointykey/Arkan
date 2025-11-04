@@ -16,6 +16,9 @@ def nearby_mosques(context):
         radius = 1000
         place_type = "mosque"
 
+        if not api_key:
+            return context.res.text("Missing PLACES_API_KEY", 500)
+
 
         url = f"https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={lat},{lng}&radius=${radius}&type={place_type}&key={api_key}"
         response = requests.get(url)
@@ -45,9 +48,6 @@ def suggestion_api(context):
     
 
 def main(context):
-    # req = context.req
-    # method = req.method
-    # path = req.path
 
     data = json.loads(context.req.body_raw or "{}")
     method = data.get("method", "")
