@@ -1,12 +1,6 @@
 import { View, Text, Image, TouchableOpacity } from "react-native";
 import { ArrowUpRightIcon } from "react-native-heroicons/solid";
-export default function SalahInfoCard({
-  lat,
-  lng,
-}: {
-  lat: number;
-  lng: number;
-}) {
+export default function SalahInfoCard({ name }: { name: string }) {
   return (
     <View className="flex-row bg-gray-200 mt-5 mx-5 rounded-xl p-5 items-center justify-between">
       <View className="flex-row items-center">
@@ -19,7 +13,7 @@ export default function SalahInfoCard({
 
         <View className="ml-5">
           <Text className="font-DMSansMedium text-2xl text-zinc-950">
-            Jannati Masjid
+            {name}
           </Text>
 
           <TouchableOpacity className="flex-row items-center -mt-2">

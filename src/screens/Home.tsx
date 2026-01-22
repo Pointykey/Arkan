@@ -6,13 +6,14 @@ import SearchBar from "../components/SearchBar";
 import FollowCard from "../components/FollowCard";
 import SalahInfoCard from "../components/SalahInfoCard";
 import { NearbyMosqueAPI } from "../utils/NearbyMosqueAPI";
+import { Trunculate } from "../utils/Trunculate";
 
 export default function Home() {
   const [location, setLocation] = useState<Location.LocationObject | null>(
     null
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [mosques, setMosques] = useState<string | null>(null);
+  const [mosques, setMosques] = useState([]);
 
   const getLocation = async () => {
     try {
@@ -25,18 +26,15 @@ export default function Home() {
 
       // Get current location
       const loc = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.High,
+        accuracy: Location.Accuracy.Balanced,
       });
 
       setLocation(loc);
 
-      if (!location) return;
-
       const mosqueData = await NearbyMosqueAPI(
-        location.coords.latitude,
-        location.coords.longitude
+        loc.coords.latitude,
+        loc.coords.longitude
       );
-      console.log(mosqueData);
       setMosques(mosqueData);
     } catch (error) {
       console.error(error);
@@ -67,11 +65,16 @@ export default function Home() {
         <Text className="mt-5 text-2xl text-zinc-800 font-DMSansMedium mx-5">
           Nearest Jama'ah of Juma'ah
         </Text>
-        {location?.coords && (
-          <SalahInfoCard
-            lat={location.coords.latitude}
-            lng={location.coords.longitude}
-          />
+
+        {mosques.length > 0 && (
+          <ScrollView showsVerticalScrollIndicator={false}>
+            {(mosques as any[]).map((item) => (
+              <SalahInfoCard
+                name={Trunculate(item.name, 12)}
+                key={item.place_id}
+              />
+            ))}
+          </ScrollView>
         )}
       </ScrollView>
     </SafeAreaView>

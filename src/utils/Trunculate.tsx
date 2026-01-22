@@ -1,4 +1,4 @@
-export function Trunculate(text: string, limit: number = 18): string {
+export function Trunculate(text: string, limit: number): string {
   if (text.length <= limit) {
     return text;
   }

@@ -31,7 +31,7 @@ export default function FollowCard() {
       <BlurView className="flex-1 p-5">
         <View className="flex-1 items-center justify-center">
           <Text className="font-DMSansSemiBold text-2xl text-zinc-950">
-            {Trunculate("Mokarri Masjid")}
+            {Trunculate("Mokarri Masjid", 16)}
           </Text>
           <TouchableOpacity className="flex-row justify-center items-center">
             <Text className="font-DMSans text-zinc-800">More details</Text>

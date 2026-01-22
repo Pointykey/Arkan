@@ -12,6 +12,7 @@ import {
   MapPinIcon,
   ArrowUpLeftIcon,
 } from "react-native-heroicons/solid";
+import * as Location from "expo-location";
 import { useState, useEffect, useRef } from "react";
 import { SuggestionAPI } from "../utils/SuggestionAPI";
 import MosqueSearchCard from "../components/MosqueSearchCard";
@@ -22,13 +23,41 @@ export default function Search({ navigation }: any) {
   const [isSelecting, setIsSelecting] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const inputRef = useRef<TextInput>(null);
+  const [location, setLocation] = useState<Location.LocationObject | null>(
+    null
+  );
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const getLocation = async () => {
+    try {
+      // Request foreground permissions
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        setErrorMsg("Permission to access location was denied");
+        return;
+      }
 
+      // Get current location
+      const loc = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+      });
+
+      setLocation(loc);
+    } catch (error) {
+      console.error(error);
+      setErrorMsg("Error getting location");
+    }
+  };
   const fetchSuggestions = async (inputText: string, selecting: boolean) => {
     if (selecting) {
       setShowResults(true);
       return;
     }
-    const results = await SuggestionAPI(inputText);
+    if (!location?.coords) return;
+    const results = await SuggestionAPI(
+      inputText,
+      location?.coords.latitude,
+      location?.coords.longitude
+    );
     setSuggestions(results);
   };
 
@@ -43,6 +72,7 @@ export default function Search({ navigation }: any) {
   }, [query]);
 
   useEffect(() => {
+    getLocation();
     const timer = setTimeout(() => {
       inputRef.current?.focus();
     }, 300);

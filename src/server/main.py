@@ -32,13 +32,17 @@ def suggestion_api(context):
     try:
         data = json.loads(context.req.body_raw or "{}")
         query = data.get("input", "mosques in Chandwara, Muzaffarpur, Bihar")
+        lat = data.get("lat", 0)
+        lng = data.get("lng", 0)
+        radius = 1000
+        place_type = "mosque"
         
 
         if not api_key:
             return context.res.text("Missing PLACES_API_KEY", 500)
 
         
-        url = f"https://maps.googleapis.com/maps/api/place/autocomplete/json?input={query}&types=establishment&key={api_key}&components=country:in"
+        url = f"https://maps.googleapis.com/maps/api/place/autocomplete/json?input={query}&types=establishment&key={api_key}&locationbias=circle:{radius}@{lat},{lng}&components=country:in&type={place_type}"
         response = requests.get(url)
         result = response.json()
 

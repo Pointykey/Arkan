@@ -12,7 +12,7 @@ export async function NearbyMosqueAPI(lat: number, lng: number) {
       }
     );
 
-    return response.data || [];
+    return response.data.results || [];
   } catch (error) {
     console.error("Error fetching nearby mosques:", error);
     return [];
